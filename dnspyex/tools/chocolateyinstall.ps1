@@ -20,3 +20,8 @@ New-Item "$file.ignore" -Type file -Force
 Install-ChocolateyShortcut `
   -ShortcutFilePath "$startMenuPath\$($file.BaseName).lnk" `
   -TargetPath $file
+
+# Do not shim the .NET crash dump helper
+Get-ChildItem $toolsDir -Include createdump.exe -Recurse | ForEach-Object {
+  New-Item "$($_.FullName).ignore" -Type file -Force
+}
